@@ -212,7 +212,7 @@ void ThreadPool::perform_work(const ThreadPool::ThreadId thread_id)
     sigaddset(&mask, SIGUSR1);
     sigaddset(&mask, SIGUSR2);
 
-    pthread_sigmask(SIG_BLOCK, &mask, 0);
+    pthread_sigmask(SIG_BLOCK, &mask, nullptr);
 #endif
 
     // Assign thread-local thread ID
