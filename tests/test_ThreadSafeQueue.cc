@@ -55,6 +55,8 @@ TEMPLATE_TEST_CASE("ThreadSafeQueue: Constructor", "[ThreadSafeQueue]", int, std
         "ThreadSafeQueue<TestType> is constructible");
 
     ThreadSafeQueue<TestType> queue{ 4 };
+
+    REQUIRE_THROWS_AS(ThreadSafeQueue<TestType>{ 0 }, std::invalid_argument);
 }
 
 TEST_CASE("ThreadSafeQueue: back()", "[ThreadSafeQueue]")
